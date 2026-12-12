@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1218">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clastyx">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="ikon.jpg">
+<link rel="icon" href="ikon.jpg">
+<title>Gaben Clastyx</title>
+<style>
+:root{--bg:#0f1218;--card:#181c25;--line:#262c38;--text:#e8ecf2;--dim:#8b93a3;--acc:#7c83ff;--win:#34d399;--loss:#f87171;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) 0 calc(100px + env(safe-area-inset-bottom))}
+button{font-family:inherit;color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}
+h1{margin:0;font-size:1.3rem;letter-spacing:.5px}h1 span{color:var(--acc)}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--dim);font-size:1.15rem}
+#banner{display:none;margin:8px 16px;padding:10px 12px;border:1px solid var(--acc);border-radius:10px;color:var(--acc);font-size:.9rem}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 16px 10px}
+.tab{padding:10px 2px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--dim);font-weight:600;font-size:.8rem}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#0f1218}
+#wrap{padding:0 16px}
+input,textarea,select{font-family:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;width:100%;min-width:0;margin-bottom:8px}
+textarea{min-height:140px;resize:vertical;display:block;line-height:1.45}
+input:focus,textarea:focus{border-color:var(--acc)}
+#q{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);font-size:.85rem;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#0f1218;font-weight:700}
+.abc .chip{padding:4px 9px;font-size:.78rem}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.eh{display:flex;align-items:center;gap:8px}.eh b{flex:1;font-size:1.05rem}
+.sec{display:flex;align-items:center;justify-content:space-between;font-size:.74rem;letter-spacing:1px;color:var(--dim);margin:16px 2px 8px;text-transform:uppercase}
+.lbl{font-size:.75rem;color:var(--dim);margin:6px 0 5px 2px}
+.sm{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--acc);font-size:.8rem;flex:none}.sm.d{color:var(--loss)}
+.msg{text-align:center;color:var(--dim);margin:24px 0;font-size:.9rem}
+.hint{color:var(--dim);font-size:.78rem;line-height:1.4;margin:0 0 8px}
+.st{display:grid;grid-template-columns:22px 1fr 34px 64px 40px;gap:6px;align-items:center;padding:8px 4px;border-top:1px solid var(--line);font-size:.86rem}
+.st.h{color:var(--dim);font-size:.7rem;border-top:none}.st.me{color:var(--acc);font-weight:700}.st span:nth-child(n+3){text-align:right}
+.st small,.nm small{color:var(--dim);font-weight:400}
+.gr{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:10px 12px;margin-bottom:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:.88rem}
+.gr b{font-size:1rem;text-align:center;min-width:46px}.gr span:last-child{text-align:right}.gr .me{color:var(--acc);font-weight:700}
+.ln{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:10px;margin-bottom:12px}
+.lh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.lh b{color:var(--c)}.lh span{color:var(--dim);font-size:.74rem;text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.one{display:block}
+.col h4{margin:0 0 6px;font-size:.68rem;letter-spacing:1px;color:var(--dim)}
+.pr{padding:7px 8px;margin-bottom:5px;background:var(--bg);border:1px solid var(--line);border-radius:9px;font-size:.82rem}
+.pr b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr em{font-style:normal;color:var(--dim);font-size:.72rem}
+.pr.en{border-color:#3a2530}
+.rt{font-size:.76rem;color:var(--dim);margin-top:4px}
+.mr,.hi,.ti{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.mr .hm,.hi .hm,.ti .hm{flex:1;min-width:0}.mr b,.hi b,.ti b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mr small,.hi small,.ti small{color:var(--dim);font-size:.76rem;display:block}
+.hi.used{opacity:.4}.mr .tag{font-size:.7rem;border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--dim)}
+.gx{margin:-4px 0 10px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:.8rem;line-height:1.6;color:var(--dim)}
+.btn{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:none;font-size:1rem;margin-top:8px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#0f1218;font-weight:800}.btn.dng{color:var(--loss)}
+#fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:15px 22px;border-radius:30px;border:none;background:var(--acc);color:#0f1218;font-size:1rem;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.6);z-index:20}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);align-items:flex-end;z-index:40}.ov.on{display:flex}
+#pk{z-index:50}#he{z-index:60}
+.sheet{width:100%;max-height:94%;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 12px;font-size:1.1rem}
+.slots{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:8px}
+.slot{display:flex;align-items:center;gap:10px;width:100%;height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:left;font-size:.92rem}
+.slot small{width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--dim);font-size:.72rem;display:flex;align-items:center;justify-content:center;flex:none}
+.slot.act{border-color:var(--acc)}.slot.empty{color:var(--dim)}.slot.bad{border-color:var(--loss);color:var(--loss)}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 14px}.sw i{width:30px;height:30px;border-radius:50%;border:2px solid transparent}.sw i.sel{border-color:#fff;transform:scale(1.15)}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.three2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+#pv{font-size:.82rem;color:var(--dim);line-height:1.5;margin:0 0 6px;white-space:pre-line}
+#toast{display:none;position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));background:#242a36;border:1px solid var(--line);border-radius:14px;padding:12px 14px;align-items:center;justify-content:space-between;gap:12px;font-weight:600;z-index:100}
+#toast.on{display:flex}#toast button{background:none;border:none;color:var(--acc);font-size:1rem;font-weight:800}
+</style>
+</head>
+<body>
+<header><h1><span>Gaben</span> Clastyx</h1><button class="ib" id="gear" aria-label="Settings">⚙</button></header>
+<div id="banner"></div>
+<div id="tabs">
+  <button class="tab on" data-t="week">Week</button><button class="tab" data-t="lanes">Lanes</button>
+  <button class="tab" data-t="members">Members</button><button class="tab" data-t="guilds">Guilds</button><button class="tab" data-t="heroes">Heroes</button>
+</div>
+<div id="wrap"><input id="q" type="search" autocomplete="off"><div id="main"></div></div>
+<button id="fab"></button>
+
+<div class="ov" id="ps"><div class="sheet">
+  <h2 id="ps-h"></h2>
+  <div id="ps-rw"><div class="lbl">Round</div><div class="chips" id="ps-r"></div></div>
+  <p class="hint" id="ps-hint"></p>
+  <textarea id="ps-t" placeholder="Paste text here"></textarea>
+  <div id="pv"></div>
+  <button class="btn pri" id="ps-ok">Apply</button><button class="btn" id="ps-x">Cancel</button>
+</div></div>
+
+<div class="ov" id="gm"><div class="sheet">
+  <h2 id="gm-h"></h2>
+  <div class="lbl">Round</div><div class="chips" id="gm-r"></div>
+  <div class="three2"><input id="gm-an" list="dl-g" placeholder="Guild A" autocomplete="off"><input id="gm-as" inputmode="numeric" placeholder="Server" autocomplete="off"><input id="gm-af" inputmode="numeric" placeholder="Flags" autocomplete="off"></div>
+  <div class="three2"><input id="gm-bn" list="dl-g" placeholder="Guild B" autocomplete="off"><input id="gm-bs" inputmode="numeric" placeholder="Server" autocomplete="off"><input id="gm-bf" inputmode="numeric" placeholder="Flags" autocomplete="off"></div>
+  <datalist id="dl-g"></datalist>
+  <p class="hint">Flags = lanes won (0–3). 3:0 and 2:1 both give the winner 3 points, equal flags give 1 point each.</p>
+  <button class="btn pri" id="gm-ok">Save</button><button class="btn dng" id="gm-del">Delete game</button><button class="btn" id="gm-x">Cancel</button>
+</div></div>
+
+<div class="ov" id="ws"><div class="sheet"><h2>Weeks</h2><div id="ws-l"></div>
+  <button class="btn pri" id="ws-new">+ New week</button><button class="btn" id="ws-x">Close</button></div></div>
+
+<div class="ov" id="we"><div class="sheet"><h2>Edit week</h2>
+  <div class="lbl">First day of the week</div><input type="date" id="we-d">
+  <button class="btn pri" id="we-ok">Save</button><button class="btn dng" id="we-del">Delete this week</button><button class="btn" id="we-x">Cancel</button></div></div>
+
+<div class="ov" id="la"><div class="sheet"><h2 id="la-h"></h2>
+  <button class="btn" data-l="top">Top</button><button class="btn" data-l="mid">Middle</button><button class="btn" data-l="bot">Bottom</button>
+  <button class="btn" data-l="">Unassigned</button><button class="btn" id="la-x">Cancel</button></div></div>
+
+<div class="ov" id="en"><div class="sheet"><h2 id="en-h"></h2>
+  <p class="hint">One player per line: name = power. Saving replaces this lane's enemy list.</p>
+  <textarea id="en-t" placeholder="Player = 1832000"></textarea>
+  <button class="btn pri" id="en-ok">Save</button><button class="btn dng" id="en-clr">Clear lane</button><button class="btn" id="en-x">Cancel</button></div></div>
+
+<div class="ov" id="mb"><div class="sheet"><h2 id="mb-h"></h2>
+  <input id="mb-n" placeholder="Member name" autocomplete="off">
+  <div class="two"><input id="mb-a" inputmode="numeric" placeholder="Attack power" autocomplete="off"><input id="mb-d" inputmode="numeric" placeholder="Defense power" autocomplete="off"></div>
+  <input id="mb-note" placeholder="Note (optional)" autocomplete="off">
+  <div class="lbl">Attack team (optional)</div><div class="slots" id="mb-at"></div>
+  <div class="lbl">Defense team (optional)</div><div class="slots" id="mb-dt"></div>
+  <button class="btn pri" id="mb-ok">Save</button><button class="btn dng" id="mb-del">Delete member</button><button class="btn" id="mb-x">Cancel</button></div></div>
+
+<div class="ov" id="pk"><div class="sheet"><h2 id="pk-t"></h2>
+  <div class="slots" id="pk-s"></div>
+  <input id="pq" type="search" placeholder="Search hero…" autocomplete="off">
+  <div id="pctl"></div><div id="plist"></div>
+  <button class="btn" id="pk-clr">Clear selected slot</button><button class="btn pri" id="pk-ok">Done</button></div></div>
+
+<div class="ov" id="he"><div class="sheet"><h2 id="he-t"></h2>
+  <input id="he-n" placeholder="Hero name" autocomplete="off">
+  <input id="he-f" list="dl-f" placeholder="Faction (e.g. Nature)" autocomplete="off"><datalist id="dl-f"></datalist>
+  <div class="lbl">Faction color</div><div class="sw" id="he-sw"></div>
+  <button class="btn pri" id="he-ok">Save</button><button class="btn dng" id="he-del">Delete hero</button><button class="btn" id="he-x">Cancel</button></div></div>
+
+<div class="ov" id="se"><div class="sheet"><h2>Settings</h2>
+  <div class="lbl">Your guild name</div><input id="se-n" autocomplete="off">
+  <div class="lbl">Your server number</div><input id="se-s" inputmode="numeric" autocomplete="off">
+  <button class="btn pri" id="se-ok">Save</button>
+  <button class="btn" id="se-exp">Export backup</button><button class="btn" id="se-imp">Import backup</button><button class="btn" id="se-x">Close</button></div></div>
+
+<div id="toast"><span id="tmsg"></span><button id="tundo">Undo</button></div>
+<input type="file" id="file" accept="application/json,.json" style="display:none">
+<script src="app.js"></script>
+</body>
+</html>
